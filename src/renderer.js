@@ -56,6 +56,7 @@ function createGameCard(game) {
     main.scrollTop = 0
     gameFeedback.textContent = ''
     openGameId = game.id
+    document.querySelector('#mod-installation-hint').textContent = game.installationHint ?? ''
     updateGameInstaller()
     chooseGameButton.onclick = () => chooseGame(game)
     loadGameDetails(game)
@@ -96,14 +97,28 @@ function showInstalledMods() {
     name.textContent = mod.name
     const button = document.createElement('button')
     button.type = 'button'
-    button.textContent = mod.enabled ? 'Disable' : 'Enable'
+    button.textContent = mod.conflicted ? 'File changed' : mod.enabled ? 'Disable' : 'Enable'
+    button.disabled = Boolean(mod.conflicted)
     button.setAttribute('aria-label', `${button.textContent} ${mod.name}`)
     button.onclick = () => run(async () => {
       await window.mods.setEnabled(id, mod.id, !mod.enabled)
       status.textContent = mod.enabled ? 'Mod disabled.' : 'Mod enabled.'
       await refreshInstalledMods(id)
     })
-    item.append(name, button)
+    const uninstall = document.createElement('button')
+    uninstall.type = 'button'
+    uninstall.textContent = 'Uninstall'
+    uninstall.disabled = Boolean(mod.conflicted)
+    uninstall.setAttribute('aria-label', `Uninstall ${mod.name} and restore the original file`)
+    uninstall.onclick = () => run(async () => {
+      await window.mods.uninstall(id, mod.id)
+      status.textContent = 'Mod uninstalled. Original game file restored.'
+      await refreshInstalledMods(id)
+    })
+    const actions = document.createElement('div')
+    actions.className = 'mod-actions'
+    actions.append(button, uninstall)
+    item.append(name, actions)
     return item
   }))
   installedMods.hidden = entries.length === 0
@@ -264,9 +279,9 @@ installButton.onclick = () => run(async () => {
   const labels = {
     installed: 'Installed',
     exists: 'Skipped (file already exists)',
-    failed: 'Copy failed'
+    failed: 'Installation failed'
   }
-  showList(results, report.map(item => `${labels[item.status]} — ${item.name}`))
+  showList(results, report.map(item => `${labels[item.status]} — ${item.name}${item.reason ? `: ${item.reason}` : ''}`))
   const installed = installedFiles.length
   status.textContent = `Installed ${installed.toLocaleString('en')} of ${report.length.toLocaleString('en')} ${report.length === 1 ? 'file' : 'files'}.`
   await refreshInstalledMods(id)

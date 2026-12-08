@@ -260,10 +260,13 @@ main { overflow-y: auto; }
 .game-name { font-size: .85rem; overflow-wrap: anywhere; }
 #installed-mods li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: .75rem;
 }
+
+.mod-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 
 .catalog-actions { text-align: center; overflow-anchor: none; }
 #catalog-more:disabled { opacity: .5; }

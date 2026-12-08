@@ -13,5 +13,6 @@ contextBridge.exposeInMainWorld('mods', {
   chooseFiles: id => ipcRenderer.invoke('mods:files', id),
   install: id => ipcRenderer.invoke('mods:install', id),
   listInstalled: id => ipcRenderer.invoke('mods:list', id),
-  setEnabled: (id, modId, enabled) => ipcRenderer.invoke('mods:set-enabled', id, modId, enabled)
+  setEnabled: (id, modId, enabled) => ipcRenderer.invoke('mods:set-enabled', id, modId, enabled),
+  uninstall: (id, modId) => ipcRenderer.invoke('mods:uninstall', id, modId)
 })

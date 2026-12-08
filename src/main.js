@@ -105,8 +105,10 @@ app.whenReady().then(() => {
 
   handle('mods:files', id => runGameOperation(async () => {
     selectedManager(id)
+    const { fileExtensions } = requireGame(id)
     const choice = await dialog.showOpenDialog(window, {
       title: 'Choose mod files',
+      filters: fileExtensions ? [{ name: 'Supported mod files', extensions: fileExtensions }] : undefined,
       properties: ['openFile', 'multiSelections']
     })
     if (!choice.canceled) sources = choice.filePaths
@@ -126,9 +128,14 @@ app.whenReady().then(() => {
     const manager = selectedManager(id)
     if (typeof modId !== 'string' || typeof enabled !== 'boolean') throw new Error('Invalid mod')
     await manager.validateFolder(gameFolder)
-    const mods = await manager.list(gameFolder)
-    if (!mods.some(mod => mod.id === modId)) throw new Error('Mod not found')
     await manager.setEnabled(gameFolder, modId, enabled)
+  }))
+
+  handle('mods:uninstall', (id, modId) => runGameOperation(async () => {
+    const manager = selectedManager(id)
+    if (typeof modId !== 'string') throw new Error('Invalid mod')
+    await manager.validateFolder(gameFolder)
+    await manager.uninstall(gameFolder, modId)
   }))
 
   window.loadFile(join(__dirname, '..', 'index.html'))

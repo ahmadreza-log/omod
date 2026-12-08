@@ -1,5 +1,12 @@
-// Register a game only after its local manager is implemented and tested.
+const assassinsCreedII = require('./games/assassins-creed-ii')
+
 const games = new Map([
+  [1809, {
+    name: "Assassin's Creed II",
+    manager: assassinsCreedII,
+    fileExtensions: ['forge'],
+    installationHint: 'Close the game. Extract the mod and select its DataPC .forge files. Each file must match an archive already in the game folder.'
+  }]
 ])
 
 function listGames(offset, search) {
@@ -10,7 +17,8 @@ function listGames(offset, search) {
   const query = search.trim().toLowerCase()
   const matches = [...games].filter(([, game]) => game.name.toLowerCase().includes(query))
   return {
-    games: matches.slice(offset, offset + 24).map(([id, { name }]) => ({ id, name })),
+    games: matches.slice(offset, offset + 24).map(([id, { name, installationHint }]) =>
+      ({ id, name, installationHint })),
     total: matches.length
   }
 }

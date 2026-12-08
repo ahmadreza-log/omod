@@ -6,7 +6,9 @@ OMOD is an open-source Windows mod manager built with Electron. Each supported g
 
 ## 🧪 Project status
 
-OMOD is in early development. The game catalog will show its first title when that game's manager is ready.
+OMOD is in early development. **Assassin's Creed II** is the first supported title.
+
+Its manager imports extracted `DataPC*.forge` replacements that match existing archives in the Windows game folder. Close the game before changing mods. OMOD stores the original and modded copies in `.omod-ac2` inside the game folder. **Disable** restores the pre-install file and keeps the mod available to enable again. **Uninstall** restores the pre-install file before removing the managed copies. File formats that require a separate loader or patcher are outside this first implementation.
 
 ## 🚀 Run locally
 
