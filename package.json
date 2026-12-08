@@ -1,0 +1,16 @@
+{
+  "name": "omod",
+  "version": "0.1.0",
+  "description": "Your Games, Your Style. An open-source Windows mod manager with game-specific support.",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}

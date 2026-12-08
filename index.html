@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://images.nexusmods.com">
+  <link rel="stylesheet" href="src/index.css">
+  <script defer src="src/renderer.js"></script>
+  <title>OMOD</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand" lang="en" dir="ltr">
+      <svg class="brand-mark" viewBox="0 0 256 256" width="28" height="28" aria-hidden="true" focusable="false">
+        <rect width="256" height="256" rx="64" fill="#dcff57"/>
+        <path d="M44 44h136v32H76v104h104V76h32v136H44zm109 32h27v73h-64v-32h37z" fill="#141414"/>
+      </svg>
+      <span>OMOD</span>
+    </div>
+    <div class="window-controls" role="group" aria-label="Window controls">
+      <button id="window-minimize" type="button" aria-label="Minimize" title="Minimize">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+      </button>
+      <button id="window-maximize" type="button" aria-label="Maximize or restore" title="Maximize or restore">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>
+      </button>
+      <button id="window-close" type="button" aria-label="Close" title="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div id="games-view">
+      <header class="hero games-hero">
+        <div class="hero-content">
+          <h1>Games</h1>
+          <p>Choose an OMOD-supported game to manage its mods.</p>
+          <button type="button" class="hero-action" data-jump="game-query">
+            Browse Games
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="page-content">
+        <form id="game-search" class="catalog-search" role="search">
+          <label for="game-query">Search games</label>
+          <div class="search-fields">
+            <input id="game-query" type="search" maxlength="100">
+            <button type="submit">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+              Search
+            </button>
+          </div>
+        </form>
+        <p id="catalog-status" role="status"></p>
+        <button id="catalog-retry" type="button" hidden>Retry</button>
+        <ul id="game-cards" class="game-cards" aria-label="Games supported by OMOD"></ul>
+        <div class="catalog-actions">
+          <button id="catalog-more" type="button" aria-controls="game-cards" hidden>Load More</button>
+        </div>
+        <template id="game-card-template">
+          <li>
+            <button type="button" class="game-card glass">
+              <span class="game-cover">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a4 4 0 0 1 4 3l1 5a2.5 2.5 0 0 1-4 2.5L15 15H9l-2.5 2.5a2.5 2.5 0 0 1-4-2.5l1-5a4 4 0 0 1 4-3ZM8 9v4m-2-2h4m6-1h.01m2 2h.01"/></svg>
+                <img alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="game-card-info">
+                <strong class="game-name" dir="auto"></strong>
+              </span>
+            </button>
+          </li>
+        </template>
+      </div>
+    </div>
+    <div id="game-details-view" class="page-content" hidden>
+      <button id="game-back" type="button">← Back to Games</button>
+      <section class="game-details" aria-labelledby="game-details-title">
+        <div class="game-cover detail-cover">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a4 4 0 0 1 4 3l1 5a2.5 2.5 0 0 1-4 2.5L15 15H9l-2.5 2.5a2.5 2.5 0 0 1-4-2.5l1-5a4 4 0 0 1 4-3ZM8 9v4m-2-2h4m6-1h.01m2 2h.01"/></svg>
+          <img id="game-details-cover" alt="">
+        </div>
+        <div class="game-details-content">
+          <h1 id="game-details-title" dir="auto" tabindex="-1"></h1>
+          <p id="game-details-status" role="status"></p>
+          <button id="game-details-retry" type="button" hidden>Retry</button>
+          <dl id="game-details-stats" hidden>
+            <div><dt>Genre</dt><dd id="game-genre"></dd></div>
+            <div><dt>Mods</dt><dd id="game-mod-count"></dd></div>
+            <div><dt>Downloads</dt><dd id="game-download-count"></dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="glass game-install" aria-labelledby="game-install-title">
+        <div class="section-heading">
+          <h2 id="game-install-title">Game Folder</h2>
+          <button id="game-choose-folder" type="button">Choose Game Folder</button>
+        </div>
+        <p id="game-folder" dir="auto">No game folder selected.</p>
+        <p id="game-feedback" role="status"></p>
+        <fieldset id="install-fields" aria-label="Mod installation" hidden disabled>
+          <div class="workspace">
+            <section class="glass" aria-labelledby="installed-mods-title">
+              <h2 id="installed-mods-title">Installed Mods</h2>
+              <p id="installed-mods-empty">No managed mods in this folder.</p>
+              <ul id="installed-mods" hidden></ul>
+            </section>
+            <section class="glass" aria-labelledby="files-title">
+              <div class="section-heading">
+                <h2 id="files-title">Mod Files</h2>
+                <button id="files" type="button">Choose Files</button>
+              </div>
+              <ul id="selection" hidden></ul>
+            </section>
+          </div>
+          <footer>
+            <button id="install" type="button" disabled>Install Files</button>
+            <p id="status" role="status"></p>
+          </footer>
+          <ul id="results" aria-label="Installation results" hidden></ul>
+        </fieldset>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+name: "🎮 Game support request"
+description: Request a Windows game for OMOD.
+title: "Game request: "
+body:
+  - type: input
+    id: game
+    attributes:
+      label: "🎮 Game and edition"
+      placeholder: Include the edition if it affects mod compatibility.
+    validations:
+      required: true
+  - type: input
+    id: nexus
+    attributes:
+      label: "🔗 Nexus Mods game page"
+      placeholder: https://www.nexusmods.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: modding
+    attributes:
+      label: "🧩 Windows storefronts and mod installation"
+      description: Share the stores you use, known mod folders, loader requirements, or links to installation instructions.

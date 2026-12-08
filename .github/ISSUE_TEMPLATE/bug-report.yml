@@ -1,0 +1,24 @@
+name: "🐛 Bug report"
+description: Report a problem with OMOD.
+title: "Bug: "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: "🔁 Steps to reproduce"
+      description: Explain what you did before the problem appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "🎯 Expected and actual behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "💻 Environment"
+      description: Include your Windows version, OMOD version or commit, and the game and storefront if relevant. Remove credentials and private information from any logs.
+    validations:
+      required: true

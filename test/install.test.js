@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict')
+const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
+const { tmpdir } = require('node:os')
+const { join } = require('node:path')
+const { test } = require('node:test')
+const { installFiles } = require('../src/install')
+
+test('copies files, preserves conflicts and reports missing sources', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'omod-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const destination = join(root, 'mods')
+  const added = join(root, 'new.mod')
+  const conflict = join(root, 'existing.mod')
+  await mkdir(destination)
+  await writeFile(added, 'new mod')
+  await writeFile(conflict, 'replacement')
+  await writeFile(join(destination, 'existing.mod'), 'original')
+
+  const results = await installFiles([added, conflict, join(root, 'missing.mod')], destination)
+  assert.deepEqual(results.map(result => result.status), ['installed', 'exists', 'failed'])
+  assert.equal(await readFile(join(destination, 'new.mod'), 'utf8'), 'new mod')
+  assert.equal(await readFile(join(destination, 'existing.mod'), 'utf8'), 'original')
+})
